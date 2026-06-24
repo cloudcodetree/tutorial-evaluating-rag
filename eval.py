@@ -1,6 +1,6 @@
-"""Step 1: the smallest useful eval. For each query in the golden set, retrieve
-with the bi-encoder and check whether the known-relevant doc came back at #1.
-Hit@1 = fraction of queries whose right answer is the top result."""
+"""Step 2: Hit@1 is brutal - it can't tell '#2' from '#8'. Add Hit@3 (did the
+answer make the top 3?) and MRR (mean reciprocal rank = average of 1/rank of the
+right answer), which rewards getting the answer higher even when it's not #1."""
 from __future__ import annotations
 import json, pathlib
 import numpy as np
@@ -17,11 +17,13 @@ def retrieve(query):
     scores = emb @ model.encode(query, normalize_embeddings=True)
     return [ids[i] for i in np.argsort(scores)[::-1]]
 
-hits = 0
+hit1 = hit3 = mrr = 0.0
 print("Bi-encoder over", len(gold), "queries:")
 for case in gold:
-    ranking = retrieve(case["query"])
-    pos = ranking.index(case["relevant"]) + 1
-    hits += pos == 1
+    pos = retrieve(case["query"]).index(case["relevant"]) + 1
+    hit1 += pos == 1
+    hit3 += pos <= 3
+    mrr += 1 / pos
     print(f"  {case['relevant']:9s} #{pos}")
-print(f"\nHit@1 = {hits / len(gold):.2f}")
+n = len(gold)
+print(f"\nHit@1 = {hit1/n:.2f}   Hit@3 = {hit3/n:.2f}   MRR = {mrr/n:.3f}")
