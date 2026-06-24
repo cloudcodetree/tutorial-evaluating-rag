@@ -1,0 +1,7 @@
+[
+  {"query": "a vector database that does not need a separate server to run", "relevant": "chroma"},
+  {"query": "how do I add new facts to a model without retraining it", "relevant": "rag"},
+  {"query": "split long documents into passages before embedding", "relevant": "chunking"},
+  {"query": "search for exact keywords like error codes", "relevant": "bm25"},
+  {"query": "change a model's default tone and behavior", "relevant": "finetune"}
+]

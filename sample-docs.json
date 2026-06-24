@@ -1,0 +1,10 @@
+[
+  {"id": "chroma", "text": "Chroma is a local-first vector database. It is a pip install that persists to disk and runs in your own process, with no separate server to start or manage."},
+  {"id": "qdrant", "text": "Qdrant is an open-source vector database typically run as a server you host, exposing a REST and gRPC API for applications to call."},
+  {"id": "pinecone", "text": "Pinecone is a fully managed cloud vector database service; you create an index in their console and connect over the network."},
+  {"id": "rag", "text": "Retrieval-augmented generation leaves the model's weights unchanged and fetches relevant documents at query time, adding them to the prompt so the model can use facts it was never trained on."},
+  {"id": "finetune", "text": "Fine-tuning adjusts a model's weights on your own examples to change its default behavior, tone, or output format. The new behavior is baked into the model."},
+  {"id": "chunking", "text": "Chunking splits a long document into smaller passages before embedding, so retrieval can match the specific part that answers a question rather than the whole file."},
+  {"id": "embeddings", "text": "An embedding model turns text into a vector so that similar meaning lands nearby. Cosine similarity then ranks documents by meaning."},
+  {"id": "bm25", "text": "BM25 is a keyword search that scores documents by exact term overlap. It is precise on tokens like product names and error codes that semantic search can blur."}
+]
